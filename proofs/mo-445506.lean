@@ -16,10 +16,8 @@ theorem OMA.solution : type_of% @OMA.S_mo_445506.main := by
       field_simp at h1
       exact_mod_cast (by linarith : (n : ℚ) = m).symm
     · intro n
-      have hn : (0 : ℚ) < (n : ℚ) + 2 := by positivity
-      have hn2 : (1 : ℚ) < (n : ℚ) + 2 := by linarith [(Nat.cast_nonneg n : (0 : ℚ) ≤ n)]
       have a1 : (0 : ℚ) < 1 / ((n : ℚ) + 2) := by positivity
-      have a2 : 1 / ((n : ℚ) + 2) < 1 := by rw [div_lt_one hn]; exact hn2
+      have a2 : 1 / ((n : ℚ) + 2) < 1 := by rw [div_lt_one (by positivity)]; linarith [(Nat.cast_nonneg n : (0 : ℚ) ≤ n)]
       simp only [Set.mem_setOf_eq, Real.rpow_one]
       refine ⟨a1, a2, by linarith, by linarith, ?_⟩
       push_cast; ring
@@ -33,9 +31,7 @@ theorem OMA.solution : type_of% @OMA.S_mo_445506.main := by
       have hn : (0 : ℚ) < ((n : ℚ) + 2) ^ 2 + 1 := by positivity
       rw [div_eq_div_iff hm.ne' hn.ne'] at h1
       have h2 : ((m : ℚ) + 2) ^ 2 = ((n : ℚ) + 2) ^ 2 := by nlinarith
-      have h3 : (m : ℚ) + 2 = (n : ℚ) + 2 := by
-        have := (sq_eq_sq₀ (by positivity) (by positivity)).1 h2
-        exact this
+      have h3 := (sq_eq_sq₀ (by positivity) (by positivity)).1 h2
       exact_mod_cast (by linarith : (m : ℚ) = n)
     · intro n
       have t0 : (0 : ℚ) ≤ n := Nat.cast_nonneg n
